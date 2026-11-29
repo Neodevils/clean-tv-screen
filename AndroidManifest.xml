@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="2"
+    android:versionName="2.0"
+    package="tr.neodevils.temizekran">
+    <uses-sdk
+        android:minSdkVersion="21"
+        android:targetSdkVersion="22"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false"/>
+    <application
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"
+        android:label="Temiz Ekran"
+        android:icon="@drawable/banner"
+        android:allowBackup="false"
+        android:banner="@drawable/banner">
+        <activity
+            android:label="Temiz Ekran"
+            android:name="tr.neodevils.temizekran.HomeActivity"
+            android:clearTaskOnLaunch="true"
+            android:stateNotNeeded="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|navigation|keyboardHidden|keyboard">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <uses-library
+            android:name="com.mstar.android"
+            android:required="false"/>
+        <activity
+            android:theme="@style/UyduTema"
+            android:label="Uydu TV"
+            android:name="tr.neodevils.temizekran.UyduActivity"
+            android:exported="true"
+            android:taskAffinity="tr.neodevils.temizekran.uydu"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:label="Kanal 7 Diziler"
+            android:name="tr.neodevils.temizekran.DiziActivity"
+            android:taskAffinity="tr.neodevils.temizekran.dizi"
+            android:screenOrientation="landscape"/>
+        <service
+            android:name="tr.neodevils.temizekran.GreetingService"
+            android:exported="false"/>
+        <receiver android:name="tr.neodevils.temizekran.BootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
